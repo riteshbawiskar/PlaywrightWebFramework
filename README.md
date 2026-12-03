@@ -24,6 +24,7 @@ For a beginner-friendly walkthrough of how the pieces fit together, see [`Playwr
 - **CI workflow** in [.github/workflows/ci.yml](.github/workflows/ci.yml). It runs the suite headless with 4 parallel workers, posts the results to each pull request, and uploads the reports. See [docs/features/ci-pipeline.md](docs/features/ci-pipeline.md).
 - **Guarded auto-fix (local).** `scripts/auto-fix.js` repairs a pull request's failing tests with Claude Code on your machine, and pushes only if the suite passes. See [docs/features/auto-fix-local.md](docs/features/auto-fix-local.md).
 - **AI usage and cost log.** `scripts/ai-usage.js` records the tokens and cost of each scripted Claude call. See [docs/features/ai-usage-log.md](docs/features/ai-usage-log.md).
+- **Automation Review Assistant.** `tools/review-assistant/` reviews named test files with Claude and returns validated JSON findings. It runs from the command line or as an MCP tool in Claude Code, with input limits, a cost cap, and clear error handling. See [docs/features/review-assistant.md](docs/features/review-assistant.md) and [tools/review-assistant/README.md](tools/review-assistant/README.md).
 
 ## Tech Stack
 
@@ -81,9 +82,13 @@ scripts/
 ├── generateCucumberReport.js      # Converts cucumber-report.json to HTML
 └── pr-ci-status.js                # Writes the CI results into a pull request description
 
+tools/
+└── review-assistant/              # Claude review of test code: CLI, MCP server, offline tests
+
 docs/
 ├── features/                      # One page per feature: why, how, what changed
-└── capstone/project-2/            # Project 2 notes: what was built, metrics, code review
+├── capstone/project-2/            # Project 2 notes: what was built, metrics, code review
+└── capstone/project-3/            # Project 3 notes: review assistant status and Definition of Done
 .github/workflows/ci.yml           # CI pipeline
 cucumber.js                        # Cucumber runner config (paths, formats, tag filter)
 playwright.config.ts               # Playwright settings (not used as a test runner)
@@ -139,6 +144,9 @@ Set `HEADLESS=true` in the environment to run without a visible browser window. 
 | `node scripts/ai-usage.js run "<task>" "<prompt>"` | Runs one Claude Code call and records its tokens and cost in `docs/ai-usage/usage-log.csv`. See [docs/features/ai-usage-log.md](docs/features/ai-usage-log.md) |
 | `node scripts/ai-usage.js summary` | Totals for every recorded AI call |
 | `GH_TOKEN=$(gh auth token -u riteshbawiskar) node scripts/auto-fix.js <pr>` | Fixes the failing tests on a pull request with Claude, on your machine, then pushes. See [docs/features/auto-fix-local.md](docs/features/auto-fix-local.md) |
+| `node tools/review-assistant/review.js <file...>` | Reviews test files with Claude and writes findings to `test-output/review/`. Add `--dry-run` to check the size without calling Claude. See [tools/review-assistant/README.md](tools/review-assistant/README.md) |
+| `node --test tools/review-assistant/test/review.test.js` | The review assistant's 12 offline tests (no Claude call) |
+| `claude mcp add review-assistant -- node tools/review-assistant/mcp-server.js` | Registers the review assistant as an MCP tool in Claude Code (run once, from the repo root) |
 
 Headless run, as CI does it:
 
