@@ -104,6 +104,19 @@ Saving formula: `(manual − AI) ÷ manual × 100`. Midpoint calculation: (55 �
 
 The per-scenario AI times in `docs/capstone/project-2/authoring-timings.xlsx` for the UI rows are estimates, labelled as such in the file. That spreadsheet is not committed to the repository yet.
 
+## Execution time: manual vs. automated
+
+Manual time is how long a person takes to run each test case by hand. Automated time is from one serial headless run of the suite (Cucumber report). Figures are totals and averages per test type only.
+
+| Type | Test cases with a manual time | Manual total | Automated total | Saving | Average per test (manual / automated) |
+|---|---|---|---|---|---|
+| API | 40 of 40 | 1,093 s | 10.07 s | **99.1%** | 27.3 s / 0.25 s |
+| UI | 42 of 42 | 674 s | 99.60 s | **85.2%** | 16.1 s / 2.4 s |
+
+Saving formula: `(manual − automated) ÷ manual × 100`.
+
+The per-case figures are in `docs/capstone/project-2/test-case-timings.xlsx`. They are not repeated here.
+
 ## Cucumber repeat check (history)
 
 `npm run bdd` run 10 times in a row, headless, when the suite had 78 scenarios and was still serial:
@@ -177,11 +190,10 @@ INCLUDE_KNOWN_DEFECTS=1 npx cucumber-js --tags @known-defect   # the known defec
 
 ## Open items
 
-- **Cart removal:** a removal sometimes does not persist on the server. It appeared once and is not fixed.
-- **Flake check:** not yet tested on a real flaky scenario.
+- **Cart removal:** a removal sometimes did not persist on the server. It appeared once and was not reproduced in 410 scenario runs (5 full runs of the flake check). No fix was needed in the code, and no fix is claimed.
+- **Flake check:** tested on a real flaky scenario. A temporary scenario that failed on alternate runs was classified as flaky (failed 3 of 5 runs). The scenario was then removed.
+- **Place Order locator (documented limit):** the app renders Place Order as a link, and a role-based locator did not match it in the real app, so the CSS class `.action__submit` stays.
 - **Authoring-time baseline:** recorded from reported averages. The manual timings need to be measured for the mentor.
 - **Auto-fix:** runs only when a person starts it on their machine. It is not automatic.
 - **Usage log:** only calls routed through `scripts/ai-usage.js` and the auto-fix script are recorded.
-- **Valid registration:** not tested, because it would create a real account on every run.
 - **Video demo:** not recorded yet.
-- **Search and price filters:** not tested, because typing in them doesn't change the product list in this app.

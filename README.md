@@ -175,7 +175,6 @@ Parallel workers default to 4, one per account in `src/test-data/users.json`. Se
 - **Each parallel worker needs its own account.** Adding workers means adding accounts to `src/test-data/users.json` (same password), or the run stops.
 - **Scenarios on one worker run in sequence,** so they share that worker's cart. Scenarios that need an empty cart or an order must set that up themselves.
 - **Schema checks are hand-written**, with no schema library.
-- **Search and price filters on the dashboard** are not tested: typing in them doesn't change the product list in this app.
 - **Known defect:** malformed JSON returns 500 instead of 400. See below.
 
 ## Known defect

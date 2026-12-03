@@ -35,7 +35,7 @@ Scenarios on one worker run in sequence, so they share that worker's cart. Scena
 
 ## Open issues
 
-- **Cart removal:** a removal sometimes does not persist on the server. It appeared once and is not fixed.
+- **Cart removal:** a removal sometimes did not persist on the server. It appeared once and was not reproduced in 410 scenario runs. No fix is claimed.
 - **More workers need more accounts:** the number of workers is limited by the accounts in the file.
 
 ## Where the code lives
