@@ -178,6 +178,13 @@ Parallel workers default to 4, one per account in `src/test-data/users.json`. Se
 2. Add response checks to `src/api/schemas.ts` if the shape matters.
 3. Add the scenario to `src/features/api.feature` and a step in `src/steps/api.steps.ts`.
 
+## Contributors
+
+- **Major contributor:** Ritesh Bawiskar
+- **Other contributor:** Sourav Das
+
+See [docs/contributors.md](docs/contributors.md).
+
 ## Known Limitations
 
 - **Each parallel worker needs its own account.** Adding workers means adding accounts to `src/test-data/users.json` (same password), or the run stops.
